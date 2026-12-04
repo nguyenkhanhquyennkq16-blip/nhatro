@@ -3,73 +3,1099 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cozy Apartment Vocab — Học Từ Vựng & Quản Lý Căn Hộ</title>
+  <title>Khu Căn Hộ Ban Công Hoa — Học Từ Vựng & Quản Lý Căn Hộ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Style bổ sung cho Modal Thử Thách Từ Vựng 3 Chế Độ (đồng bộ Cozy Pastel) */
+    .challenge-modal {
+      max-width: 560px;
+    }
+
+    .challenge-header-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .challenge-context-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #8A776C;
+    }
+
+    .challenge-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .challenge-prompt-card {
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 16px;
+      box-shadow: 0 2px 0 #E6D5C3;
+      padding: 16px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .challenge-instruction {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #8A776C;
+    }
+
+    .challenge-audio-row,
+    .challenge-audio-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .challenge-sub-hint {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #8A776C;
+    }
+
+    .challenge-cloze-sentence {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.16rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #5C4B43;
+    }
+
+    .cloze-blank {
+      display: inline-block;
+      padding: 0 8px;
+      margin: 0 2px;
+      border-radius: 8px;
+      background-color: #FCE694;
+      border: 1.5px dashed #5C4B43;
+      color: #5C4B43;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .challenge-cloze-vi {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #7A675D;
+      line-height: 1.45;
+    }
+
+    .challenge-meaning-prompt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .challenge-meaning-big {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .challenge-ipa-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: #FFFDF9;
+      border: 1.5px solid #5C4B43;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #8A776C;
+    }
+
+    .challenge-hint-strip {
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background-color: #FCE694;
+      border: 1.5px solid #5C4B43;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #5C4B43;
+    }
+
+    .challenge-hint-strip code {
+      font-family: 'Nunito', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      margin-left: 6px;
+    }
+
+    .challenge-input-form {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .challenge-input {
+      flex: 1;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .challenge-input.is-shake {
+      background-color: #FADADD;
+      animation: quizShake 0.25s ease;
+    }
+
+    .challenge-feedback {
+      min-height: 18px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-align: center;
+      color: #B45A5A;
+    }
+
+    .challenge-tools-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Thẻ kết quả khi trả lời đúng */
+    .challenge-result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background-color: #CBE4C3;
+      border: 1.5px solid #5C4B43;
+      box-shadow: 0 2px 0 #E6D5C3;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #3E5E36;
+    }
+
+    .challenge-srs-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: #FFFDF9;
+      border: 1.5px solid #5C4B43;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #5C4B43;
+    }
+
+    .challenge-result-card {
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 16px;
+      box-shadow: 0 2px 0 #E6D5C3;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .challenge-result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .challenge-word-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .challenge-word-big {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .challenge-ipa {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #8A776C;
+      margin-top: 2px;
+    }
+
+    .challenge-meaning-line {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #5C4B43;
+    }
+
+    .challenge-example-card {
+      background-color: #FFFDF9;
+      border: 1.5px dashed #CBB8A6;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .challenge-example-en {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #5C4B43;
+      line-height: 1.48;
+    }
+
+    .challenge-highlight {
+      background-color: #FCE694;
+      color: #5C4B43;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    .challenge-example-vi {
+      font-size: 0.85rem;
+      color: #8A776C;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .challenge-result-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .challenge-continue-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Cho phép cột chọn tầng cuộn gọn khi mở rộng lên 6–8 tầng */
+    .floor-rail {
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .floor-rail::-webkit-scrollbar {
+      display: none;
+    }
+    .floor-btn {
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       STYLE BỔ SUNG BƯỚC 4: LỘ TRÌNH CẤP ĐỘ, NỘI THẤT, TIỆN ÍCH,
+       YÊU CẦU CƯ DÂN & THI THĂNG CẤP / THI SIÊU KHÓ 0 SAI
+    ========================================================= */
+    .modal-xl {
+      max-width: 780px;
+    }
+
+    .modal-scroll-body {
+      overflow-y: auto;
+      max-height: 62vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    /* 1. Lộ trình 10 cấp độ */
+    .level-hero-card {
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 16px;
+      box-shadow: 0 2px 0 #E6D5C3;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .level-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .level-hero-title {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .req-box {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FFFDF9;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+    }
+
+    .req-box.is-met {
+      background-color: #CBE4C3;
+    }
+
+    .req-box.is-unmet {
+      background-color: #FADADD;
+    }
+
+    .req-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #5C4B43;
+      opacity: 0.85;
+    }
+
+    .req-val {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .roadmap-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .roadmap-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FDF8F0;
+      box-shadow: 0 2px 0 #E6D5C3;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .roadmap-item.is-done {
+      background-color: #EDF6EA;
+    }
+
+    .roadmap-item.is-current {
+      background-color: #FCE694;
+    }
+
+    .roadmap-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .roadmap-item-meta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7A675D;
+    }
+
+    /* 2. Modal Nội thất + Xem trước ánh sáng */
+    .furniture-preview-wrap {
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 16px;
+      box-shadow: 0 2px 0 #E6D5C3;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lighting-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lighting-pills {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .light-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FFFDF9;
+      color: #5C4B43;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #E6D5C3;
+    }
+
+    .light-btn.active {
+      background-color: #FCE694;
+    }
+
+    #furniturePreviewCanvas {
+      width: 100%;
+      height: 168px;
+      display: block;
+      border-radius: 12px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FFFDF9;
+    }
+
+    .furniture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .furn-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FDF8F0;
+      box-shadow: 0 2px 0 #E6D5C3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .furn-card-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .furn-icon-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .furn-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .furn-title {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .furn-stat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #6B8E60;
+    }
+
+    /* 3. Modal Tiện ích T0 */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .amenity-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FDF8F0;
+      box-shadow: 0 2px 0 #E6D5C3;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .amenity-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .amenity-name {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .amenity-desc {
+      font-size: 0.8rem;
+      color: #7A675D;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* 4. Modal Yêu cầu cư dân */
+    .request-card-box {
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 16px;
+      box-shadow: 0 2px 0 #E6D5C3;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .request-emoji {
+      font-size: 2.2rem;
+      line-height: 1.1;
+    }
+
+    .request-title {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .request-quote {
+      font-size: 0.88rem;
+      color: #7A675D;
+      font-weight: 600;
+    }
+
+    .request-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .request-btn-full {
+      grid-column: 1 / -1;
+    }
+
+    /* 5. Modal Thi Đặc Biệt (Thăng Cấp 3 câu / Siêu Khó 0 Sai 1/4 / Thu x2 Cloze) */
+    .exam-timer-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: #EFE5D8;
+      border: 1.5px solid #5C4B43;
+      overflow: hidden;
+    }
+
+    .exam-timer-fill {
+      height: 100%;
+      background-color: #CBE4C3;
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+
+    .exam-timer-fill.is-danger {
+      background-color: #F4A6A6;
+    }
+
+    .exam-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #5C4B43;
+    }
+
+    @media (max-width: 680px) {
+      .req-grid,
+      .roadmap-list,
+      .furniture-grid,
+      .amenities-grid,
+      .request-actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================
+       STYLE BỔ SUNG BƯỚC 5: TAB [3] PHÒNG, [6] BBQ, [7] HỢP ĐỒNG, [9] CƯ DÂN
+    ========================================================= */
+    .summary-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 14px;
+      box-shadow: 0 2px 0 #E6D5C3;
+    }
+
+    .floor-group-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .floor-group-title {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #5C4B43;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rooms-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+      font-size: 0.84rem;
+    }
+
+    .rooms-table th {
+      text-align: left;
+      padding: 4px 10px;
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #8A776C;
+    }
+
+    .rooms-table td {
+      padding: 9px 10px;
+      background-color: #FDF8F0;
+      border-top: 1.5px solid #5C4B43;
+      border-bottom: 1.5px solid #5C4B43;
+      font-weight: 700;
+      color: #5C4B43;
+      vertical-align: middle;
+    }
+
+    .rooms-table td:first-child {
+      border-left: 1.5px solid #5C4B43;
+      border-radius: 12px 0 0 12px;
+    }
+
+    .rooms-table td:last-child {
+      border-right: 1.5px solid #5C4B43;
+      border-radius: 0 12px 12px 0;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .bbq-hero-card {
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 16px;
+      box-shadow: 0 2px 0 #E6D5C3;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .star-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background-color: #FDF8F0;
+      border: 1.5px solid #5C4B43;
+      border-radius: 14px;
+      box-shadow: 0 2px 0 #E6D5C3;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FCE694;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .contracts-grid,
+    .residents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .contract-card,
+    .resident-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #5C4B43;
+      background-color: #FDF8F0;
+      box-shadow: 0 2px 0 #E6D5C3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contract-card.is-signed {
+      background-color: #EDF6EA;
+    }
+
+    .card-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-row-title {
+      font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #5C4B43;
+    }
+
+    .card-row-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7A675D;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 680px) {
+      .contracts-grid,
+      .residents-grid {
+        grid-template-columns: 1fr;
+      }
+      .rooms-table {
+        font-size: 0.76rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- KHU VỰC GAME 2D (70% CHIỀU CAO) -->
-    <section class="game-stage" aria-label="Khu vực căn hộ 2D">
+    <!-- KHU VỰC FULL-SCREEN CANVAS 2D -->
+    <section class="game-stage" aria-label="Khu vực căn hộ 2D toàn màn hình">
       <canvas id="apartmentCanvas"></canvas>
-
-      <!-- Thanh trạng thái nổi gọn nhẹ phía trên canvas -->
-      <div class="hud-top">
-        <div class="hud-pill hud-coins">
-          <span>🪙</span>
-          <span><strong id="hudCoins">100</strong> xu</span>
-        </div>
-        <div class="hud-pill">
-          <span class="dot dot-sage"></span>
-          <span>Cần ôn: <strong id="hudDueCount">0</strong></span>
-        </div>
-        <div class="hud-pill">
-          <span class="dot dot-peach"></span>
-          <span>Tổng từ: <strong id="hudTotalCount">0</strong></span>
-        </div>
-      </div>
 
       <!-- Khung chờ dự phòng (tự ẩn khi game.js khởi chạy) -->
       <div class="canvas-placeholder" id="canvasPlaceholder">
         <div class="placeholder-card">
-          <div class="placeholder-icon">🏡</div>
-          <h1>Cozy Apartment 2D</h1>
-          <p>Đang tải khu vực mô phỏng căn hộ...</p>
+          <div class="placeholder-icon">🌸</div>
+          <h1>Khu Căn Hộ Ban Công Hoa</h1>
+          <p>Đang tải khu vực mô phỏng căn hộ Cozy Pastel...</p>
         </div>
       </div>
-    </section>
 
-    <!-- KHU VỰC ÔN TẬP & QUẢN LÝ TỪ VỰNG (30% CHIỀU CAO) -->
-    <section class="vocab-dock" aria-label="Thanh công cụ và ôn tập từ vựng">
-      <!-- Cột trái: Điều khiển nhanh -->
-      <aside class="dock-sidebar">
-        <button class="btn btn-sage" id="btnOpenBank" type="button">
-          <span>📚</span> Kho từ vựng
-        </button>
-        <button class="btn btn-peach" id="btnOpenAdd" type="button">
-          <span>＋</span> Thêm từ nhanh
-        </button>
-        <label class="toggle-auto-speak" title="Tự động phát âm khi hiện thẻ mới">
-          <input type="checkbox" id="chkAutoSpeak" checked />
-          <span>🔊 Tự phát âm</span>
-        </label>
+      <!-- =========================================================
+           THANH HEADER NỔI PHÍA TRÊN (2 HÀNG GỌN GÀNG)
+      ========================================================== -->
+      <header class="hud-header" id="hudHeader">
+        <!-- HÀNG 1: TÊN TÒA NHÀ, CHỈ SỐ, TỪ VỰNG, THU GỌN -->
+        <div class="hud-row hud-row-top">
+          <div class="hud-brand-card">
+            <span class="brand-emblem" aria-hidden="true">🏡</span>
+            <h1 class="brand-title" id="buildingTitle">
+              <span>Khu Căn Hộ Ban Công Hoa</span>
+              <span class="brand-sep">•</span>
+              <span id="buildingLevel">Lv.6</span>
+              <span class="brand-sep">•</span>
+              <span id="buildingFloors">3T</span>
+            </h1>
+          </div>
+
+          <div class="hud-stats-group" aria-label="Chỉ số tòa nhà">
+            <div class="stat-pill pill-sage" title="Điểm hài lòng trung bình">
+              <span class="stat-icon">😊</span>
+              <span class="stat-label">Hài lòng</span>
+              <strong id="hudSatisfaction">94%</strong>
+            </div>
+
+            <div class="stat-pill pill-peach" title="Tim danh tiếng">
+              <span class="stat-icon">💗</span>
+              <span class="stat-label">Danh tiếng</span>
+              <strong id="hudReputation">128</strong>
+            </div>
+
+            <div class="stat-pill pill-butter hud-coins" title="Số xu hiện có">
+              <span class="stat-icon">🪙</span>
+              <strong id="hudCoins">100</strong>
+              <span class="stat-unit">xu</span>
+            </div>
+
+            <button
+              class="stat-pill pill-lavender stat-pill-btn"
+              id="btnToggleSrsDrawer"
+              type="button"
+              title="Mở thử thách ôn tập từ vựng 3 chế độ"
+              aria-expanded="false"
+              aria-controls="modalVocabChallenge"
+            >
+              <span class="stat-icon">🎴</span>
+              <span>Cần ôn: <strong id="hudDueCount">0</strong></span>
+              <span class="pill-divider">/</span>
+              <span><strong id="hudTotalCount">0</strong> từ</span>
+            </button>
+          </div>
+
+          <div class="hud-actions-group">
+            <button class="hud-btn pill-sage" id="btnOpenBank" type="button" title="Mở Kho từ vựng">
+              <span>📚</span>
+              <span class="btn-label">Kho từ</span>
+            </button>
+
+            <button class="hud-btn pill-peach" id="btnOpenAdd" type="button" title="Thêm từ vựng mới">
+              <span>＋</span>
+              <span class="btn-label">Thêm từ</span>
+            </button>
+
+            <button
+              class="hud-icon-btn"
+              id="btnToggleHeader"
+              type="button"
+              title="Thu gọn / mở rộng thanh điều hướng"
+              aria-label="Thu gọn thanh điều hướng"
+              aria-expanded="true"
+            >
+              <span class="toggle-chevron">▴</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- HÀNG 2: DÃY NÚT TAB GẮN Ô SỐ PHÍM TẮT [2] -> [0] -->
+        <nav class="hud-row hud-row-tabs" id="hudTabsBar" aria-label="Điều hướng tính năng căn hộ">
+          <div class="hud-tabs-scroll">
+            <button class="nav-tab active" type="button" data-panel-tab="level" data-hotkey="2">
+              <span class="key-badge">2</span>
+              <span>Lv. 6</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="rooms" data-hotkey="3">
+              <span class="key-badge">3</span>
+              <span>Phòng</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="furniture" data-hotkey="4">
+              <span class="key-badge">4</span>
+              <span>Nội thất</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="amenities" data-hotkey="5">
+              <span class="key-badge">5</span>
+              <span>Tiện ích</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="bbq" data-hotkey="6">
+              <span class="key-badge">6</span>
+              <span>BBQ</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="contracts" data-hotkey="7">
+              <span class="key-badge">7</span>
+              <span>Hợp Đồng</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="orders" data-hotkey="8">
+              <span class="key-badge">8</span>
+              <span>Đơn</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="residents" data-hotkey="9">
+              <span class="key-badge">9</span>
+              <span>Cư dân</span>
+            </button>
+            <button class="nav-tab" type="button" data-panel-tab="overview" data-hotkey="0">
+              <span class="key-badge">0</span>
+              <span>Toàn tòa</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- =========================================================
+           NGĂN ÔN TẬP SRS NỔI (GIỮ NGUYÊN #reviewArea & #chkAutoSpeak)
+      ========================================================== -->
+      <aside class="vocab-drawer collapsed" id="vocabDrawer" aria-label="Khung ôn tập từ vựng nhanh">
+        <div class="vocab-drawer-header">
+          <div class="vocab-drawer-title">
+            <span class="pill-tag pill-lavender">SRS</span>
+            <strong>Ôn tập từ vựng nhanh</strong>
+          </div>
+          <div class="vocab-drawer-controls">
+            <label class="toggle-auto-speak" title="Tự động phát âm khi hiện thẻ mới">
+              <input type="checkbox" id="chkAutoSpeak" checked />
+              <span>🔊 Tự phát âm</span>
+            </label>
+            <button class="btn-icon btn-icon-sm" id="btnCloseSrsDrawer" type="button" aria-label="Thu gọn khung ôn tập">✕</button>
+          </div>
+        </div>
+
+        <main class="dock-review" id="reviewArea">
+          <!-- Nội dung thẻ SRS sẽ được render bởi srs.js -->
+        </main>
       </aside>
 
-      <!-- Cột phải: Thẻ ôn tập SRS -->
-      <main class="dock-review" id="reviewArea">
-        <!-- Nội dung thẻ SRS sẽ được render bởi srs.js -->
-      </main>
+      <!-- =========================================================
+           CẠNH TRÁI: CỘT CHỌN TẦNG DỌC (T3, T2, T1, T0)
+      ========================================================== -->
+      <aside class="floor-rail" id="floorRail" aria-label="Chọn tầng căn hộ">
+        <button class="floor-btn" type="button" data-floor="3" title="Tầng 3 / Sân thượng">T3</button>
+        <button class="floor-btn" type="button" data-floor="2" title="Tầng 2">T2</button>
+        <button class="floor-btn active" type="button" data-floor="1" title="Tầng 1">T1</button>
+        <button class="floor-btn" type="button" data-floor="0" title="Tầng trệt (Lễ tân & Sân vườn)">T0</button>
+      </aside>
+
+      <!-- =========================================================
+           CẠNH DƯỚI (GIỮA): THẺ ĐỐI TƯỢNG ĐANG CHỌN + PHÍM TẮT
+      ========================================================== -->
+      <section class="selection-bar" id="selectionBar" aria-label="Thao tác đối tượng đang chọn">
+        <div class="selection-info" id="selectionInfo">
+          <span class="pill-tag pill-peach" id="selectedRoomCode">P.101</span>
+          <span class="selection-dot">•</span>
+          <strong class="selection-name" id="selectedResidentName">Bé Thảo</strong>
+          <span class="selection-dot">•</span>
+          <span class="pill-tag pill-butter" id="selectedRoomCoins">🪙 257 xu</span>
+        </div>
+
+        <div class="selection-actions">
+          <button class="action-btn pill-sage" id="btnCollectDouble" type="button" data-action="collect-double">
+            <span class="key-badge">Space</span>
+            <span>Thu x2</span>
+          </button>
+
+          <button class="action-btn pill-butter" id="btnCollectQuick" type="button" data-action="collect-quick">
+            <span>Thu nhanh</span>
+            <span class="key-badge">E</span>
+          </button>
+
+          <button class="action-btn pill-lavender" id="btnOpenRoomFurniture" type="button" data-action="room-furniture">
+            <span>🛋️ Nội thất</span>
+          </button>
+
+          <button class="action-btn pill-peach" id="btnCollectAll" type="button" data-action="collect-all">
+            <span>✨ Thu tất cả</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           GÓC DƯỚI BÊN PHẢI: CỤM NÚT THU PHÓNG (-, 105%, +)
+      ========================================================== -->
+      <div class="zoom-cluster" id="zoomCluster" aria-label="Điều khiển thu phóng bản đồ">
+        <button class="zoom-btn" id="btnZoomOut" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+        <button class="zoom-readout" id="zoomPercent" type="button" title="Đặt lại góc nhìn mặc định">105%</button>
+        <button class="zoom-btn" id="btnZoomIn" type="button" aria-label="Phóng to" title="Phóng to">+</button>
+      </div>
     </section>
   </div>
 
-  <!-- MODAL 1: KHO TỪ VỰNG -->
+  <!-- =========================================================
+       MODAL 0: THỬ THÁCH TỪ VỰNG 3 CHẾ ĐỘ (srs.js)
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalVocabChallenge" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
+    <div class="modal-card challenge-modal">
+      <header class="modal-header">
+        <div>
+          <div class="challenge-header-meta">
+            <span class="pill-tag pill-lavender" id="challengeModeBadge">🎧 Nghe Chép Tả</span>
+            <span class="challenge-context-pill" id="challengeContextBadge">Từ đến hạn ôn</span>
+          </div>
+          <h2 id="challengeTitle">Ôn tập từ vựng</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseVocabChallenge" type="button" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="challenge-body" id="challengeBody">
+        <!-- Nội dung câu hỏi 3 chế độ & thẻ kết quả render bởi srs.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: KHO TỪ VỰNG (GIỮ NGUYÊN ID & CLASS CHO srs.js)
+  ========================================================== -->
   <div class="modal-backdrop hidden" id="modalBank" role="dialog" aria-modal="true" aria-labelledby="modalBankTitle">
     <div class="modal-card modal-lg">
       <header class="modal-header">
         <h2 id="modalBankTitle">📚 Kho từ vựng</h2>
-        <button class="btn-icon" data-close-modal="modalBank" aria-label="Đóng">✕</button>
+        <button class="btn-icon" data-close-modal="modalBank" type="button" aria-label="Đóng">✕</button>
       </header>
 
       <div class="bank-toolbar">
@@ -92,12 +1118,14 @@
     </div>
   </div>
 
-  <!-- MODAL 2: THÊM TỪ NHANH (QUIZLET & THÊM LẺ) -->
+  <!-- =========================================================
+       MODAL 2: THÊM TỪ NHANH (QUIZLET & THÊM LẺ)
+  ========================================================== -->
   <div class="modal-backdrop hidden" id="modalAdd" role="dialog" aria-modal="true" aria-labelledby="modalAddTitle">
     <div class="modal-card">
       <header class="modal-header">
         <h2 id="modalAddTitle">✨ Thêm từ nhanh</h2>
-        <button class="btn-icon" data-close-modal="modalAdd" aria-label="Đóng">✕</button>
+        <button class="btn-icon" data-close-modal="modalAdd" type="button" aria-label="Đóng">✕</button>
       </header>
 
       <div class="tab-bar">
@@ -110,7 +1138,7 @@
         <p class="helper-text">
           Dán danh sách từ Quizlet, mỗi dòng định dạng: <code>từ vựng [Tab] nghĩa</code>
           <br />
-          (Tùy chọn thêm: <code>từ [Tab] nghĩa [Tab] phiên âm [Tab] ví dụ</code>)
+          (Tùy chọn: <code>từ [Tab] nghĩa [Tab] IPA [Tab] ví dụ [Tab] dịch ví dụ</code>)
         </p>
         <textarea
           id="quizletInput"
@@ -132,19 +1160,30 @@
             <input type="text" id="inputWord" class="input-field" required placeholder="VD: apartment" />
           </div>
           <div class="form-group">
-            <label for="inputPhonetic">Phiên âm</label>
+            <label for="inputPos">Từ loại</label>
+            <input type="text" id="inputPos" class="input-field" placeholder="VD: (n), (v), (adj)" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputMeaning">Nghĩa tiếng Việt *</label>
+            <input type="text" id="inputMeaning" class="input-field" required placeholder="VD: căn hộ chung cư" />
+          </div>
+          <div class="form-group">
+            <label for="inputPhonetic">Phiên âm IPA</label>
             <input type="text" id="inputPhonetic" class="input-field" placeholder="VD: /əˈpɑːrt.mənt/" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="inputMeaning">Nghĩa tiếng Việt *</label>
-          <input type="text" id="inputMeaning" class="input-field" required placeholder="VD: căn hộ chung cư" />
+          <label for="inputExample">Câu ví dụ tiếng Anh</label>
+          <input type="text" id="inputExample" class="input-field" placeholder="VD: This apartment has a lovely view." />
         </div>
 
         <div class="form-group">
-          <label for="inputExample">Câu ví dụ</label>
-          <input type="text" id="inputExample" class="input-field" placeholder="VD: This apartment has a lovely view." />
+          <label for="inputExampleVi">Dịch nghĩa câu ví dụ</label>
+          <input type="text" id="inputExampleVi" class="input-field" placeholder="VD: Căn hộ này có tầm nhìn rất đẹp." />
         </div>
 
         <div class="modal-footer">
@@ -155,7 +1194,9 @@
     </div>
   </div>
 
-  <!-- MODAL 3: THỬ THÁCH TỪ VỰNG MUA / NÂNG CẤP NỘI THẤT -->
+  <!-- =========================================================
+       MODAL 3: THỬ THÁCH TỪ VỰNG MUA / NÂNG CẤP NỘI THẤT (game.js)
+  ========================================================== -->
   <div class="modal-backdrop hidden" id="modalGameQuiz" role="dialog" aria-modal="true" aria-labelledby="quizTargetTitle">
     <div class="modal-card quiz-modal">
       <header class="modal-header">
@@ -190,7 +1231,9 @@
     </div>
   </div>
 
-  <!-- MODAL 4: MỞ KHÓA CĂN HỘ / MỜI CƯ DÂN -->
+  <!-- =========================================================
+       MODAL 4: MỞ KHÓA CĂN HỘ / MỜI CƯ DÂN
+  ========================================================== -->
   <div class="modal-backdrop hidden" id="modalRoomAction" role="dialog" aria-modal="true" aria-labelledby="roomActionTitle">
     <div class="modal-card room-action-card">
       <header class="modal-header">
@@ -205,8 +1248,219 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       MODAL 5: LỘ TRÌNH CẤP ĐỘ TÒA NHÀ (Lv.1 -> Lv.10) [2]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalLevelRoadmap" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-butter" id="levelModalBadge">Lộ trình 10 cấp độ</span>
+          <h2 id="levelModalTitle">🏗️ Thăng Cấp Tòa Nhà & Xây Tầng Mới</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseLevelModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="modal-scroll-body" id="levelModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: NỘI THẤT PHÒNG + XEM TRƯỚC ÁNH SÁNG [4]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalRoomFurniture" role="dialog" aria-modal="true" aria-labelledby="furnModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-lavender" id="furnModalBadge">P.101 • Studio</span>
+          <h2 id="furnModalTitle">🛋️ Nội Thất Căn Hộ</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseFurnModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="furniture-preview-wrap">
+        <div class="lighting-bar">
+          <strong style="font-family:'Nunito',sans-serif; font-size:0.86rem;" id="furnRentBonusSummary">Tổng thưởng nội thất: +0% Tiền thuê</strong>
+          <div class="lighting-pills" id="lightingToggleGroup">
+            <button class="light-btn active" type="button" data-light="morning">☀️ Sáng</button>
+            <button class="light-btn" type="button" data-light="afternoon">🌇 Chiều</button>
+            <button class="light-btn" type="button" data-light="night">🌙 Tối</button>
+          </div>
+        </div>
+        <canvas id="furniturePreviewCanvas" width="720" height="168"></canvas>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="furniture-grid" id="furnitureGridList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 7: TIỆN ÍCH TẦNG TRỆT (THI SIÊU KHÓ 0 SAI 1/4) [5]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalAmenities" role="dialog" aria-modal="true" aria-labelledby="amenitiesModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-sage">Tầng Trệt (T0) • Thi Siêu Khó 0 Sai (1/4)</span>
+          <h2 id="amenitiesModalTitle">🧺 Tiện Ích Chung Tòa Nhà</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseAmenitiesModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="modal-scroll-body">
+        <div class="amenities-grid" id="amenitiesGridList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 8: YÊU CẦU CƯ DÂN [8] (PHÍM TẮT 1–4)
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalResidentRequest" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+    <div class="modal-card" style="max-width:480px;">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-peach" id="requestRoomBadge">P.101 • Bé Thảo</span>
+          <h2 id="requestModalTitle">💌 Yêu Cầu Cư Dân</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseRequestModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="request-card-box" id="requestCardBox"></div>
+
+      <div class="request-actions-grid">
+        <button class="action-btn pill-peach" id="btnReqDecline" type="button">
+          <span class="key-badge">1</span>
+          <span>Từ chối</span>
+        </button>
+        <button class="action-btn pill-butter" id="btnReqSwap" type="button">
+          <span class="key-badge">2</span>
+          <span>Đổi yêu cầu</span>
+        </button>
+        <button class="action-btn pill-sage request-btn-full" id="btnReqSolve" type="button" style="justify-content:center; padding:10px 12px;">
+          <span class="key-badge">3</span>
+          <span>✨ Giải 1 Từ Yếu & Hoàn Thành!</span>
+        </button>
+        <button class="action-btn pill-lavender request-btn-full" id="btnReqGoRoom" type="button" style="justify-content:center;">
+          <span class="key-badge">4</span>
+          <span>🏡 Về Căn Hộ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 9: THI ĐẶC BIỆT (THĂNG CẤP 3 CÂU / SIÊU KHÓ 0 SAI / THU X2 CLOZE)
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalSpecialExam" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal-card challenge-modal">
+      <header class="modal-header">
+        <div>
+          <div class="challenge-header-meta">
+            <span class="pill-tag pill-butter" id="examModeBadge">🎓 Thi Thăng Cấp</span>
+            <span class="challenge-context-pill" id="examProgressBadge">Câu 1/3</span>
+          </div>
+          <h2 id="examModalTitle">Bài Thi Thăng Cấp</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseSpecialExam" type="button" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="challenge-body" id="examModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 10: BẢNG TỔNG HỢP PHÒNG [3]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalRoomsSummary" role="dialog" aria-modal="true" aria-labelledby="roomsModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-butter" id="roomsModalBadge">Tổng hợp toàn tòa</span>
+          <h2 id="roomsModalTitle">🚪 Quản Lý Tất Cả Căn Hộ</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseRoomsModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="summary-toolbar" id="roomsSummaryToolbar"></div>
+      <div class="modal-scroll-body" id="roomsSummaryBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 11: TIỆC BBQ SÂN THƯỢNG & XẾP HẠNG [6]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalBbqRank" role="dialog" aria-modal="true" aria-labelledby="bbqModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-peach">Sân Thượng • Xếp Hạng Cư Dân</span>
+          <h2 id="bbqModalTitle">🍖 Tiệc BBQ Sân Thượng & Xếp Hạng</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseBbqModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="modal-scroll-body" id="bbqModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 12: HỢP ĐỒNG TĂNG BUFF THU NHẬP [7]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalContracts" role="dialog" aria-modal="true" aria-labelledby="contractsModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-sage" id="contractsActiveSummary">Buff đang hoạt động</span>
+          <h2 id="contractsModalTitle">📜 Hợp Đồng & Ưu Đãi Tòa Nhà</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseContractsModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="modal-scroll-body">
+        <div class="contracts-grid" id="contractsGridList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 13: HỒ SƠ CƯ DÂN & THI LÊN CẤP [9]
+  ========================================================== -->
+  <div class="modal-backdrop hidden" id="modalResidentsList" role="dialog" aria-modal="true" aria-labelledby="residentsModalTitle">
+    <div class="modal-card modal-xl">
+      <header class="modal-header">
+        <div>
+          <span class="pill-tag pill-lavender" id="residentsCountBadge">Hồ sơ cư dân</span>
+          <h2 id="residentsModalTitle">👥 Danh Sách Cư Dân & Thi Lên Cấp</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseResidentsModal" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="modal-scroll-body">
+        <div class="residents-grid" id="residentsGridList"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast thông báo nhỏ -->
   <div class="toast hidden" id="toast"></div>
+
+  <!-- Script điều khiển UI nhẹ (thu gọn Header) không xung đột srs.js & game.js -->
+  <script>
+    (() => {
+      const hudHeader = document.getElementById('hudHeader');
+      const btnToggleHeader = document.getElementById('btnToggleHeader');
+      const vocabDrawer = document.getElementById('vocabDrawer');
+      const btnCloseSrsDrawer = document.getElementById('btnCloseSrsDrawer');
+
+      btnToggleHeader?.addEventListener('click', (e) => {
+        const collapsed = hudHeader.classList.toggle('is-collapsed');
+        btnToggleHeader.setAttribute('aria-expanded', String(!collapsed));
+        e.currentTarget.blur();
+      });
+
+      btnCloseSrsDrawer?.addEventListener('click', (e) => {
+        vocabDrawer?.classList.add('collapsed');
+        e.currentTarget.blur();
+      });
+    })();
+  </script>
 
   <script src="srs.js"></script>
   <script src="game.js"></script>
