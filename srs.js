@@ -1502,4 +1502,3 @@
 
   init();
 })();
-Structuring room management data
