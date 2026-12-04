@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Apartment Vocab — Học Từ Vựng & Quản Lý Căn Hộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- KHU VỰC GAME 2D (70% CHIỀU CAO) -->
+    <section class="game-stage" aria-label="Khu vực căn hộ 2D">
+      <canvas id="apartmentCanvas"></canvas>
+
+      <!-- Thanh trạng thái nổi gọn nhẹ phía trên canvas -->
+      <div class="hud-top">
+        <div class="hud-pill hud-coins">
+          <span>🪙</span>
+          <span><strong id="hudCoins">100</strong> xu</span>
+        </div>
+        <div class="hud-pill">
+          <span class="dot dot-sage"></span>
+          <span>Cần ôn: <strong id="hudDueCount">0</strong></span>
+        </div>
+        <div class="hud-pill">
+          <span class="dot dot-peach"></span>
+          <span>Tổng từ: <strong id="hudTotalCount">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Khung chờ dự phòng (tự ẩn khi game.js khởi chạy) -->
+      <div class="canvas-placeholder" id="canvasPlaceholder">
+        <div class="placeholder-card">
+          <div class="placeholder-icon">🏡</div>
+          <h1>Cozy Apartment 2D</h1>
+          <p>Đang tải khu vực mô phỏng căn hộ...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC ÔN TẬP & QUẢN LÝ TỪ VỰNG (30% CHIỀU CAO) -->
+    <section class="vocab-dock" aria-label="Thanh công cụ và ôn tập từ vựng">
+      <!-- Cột trái: Điều khiển nhanh -->
+      <aside class="dock-sidebar">
+        <button class="btn btn-sage" id="btnOpenBank" type="button">
+          <span>📚</span> Kho từ vựng
+        </button>
+        <button class="btn btn-peach" id="btnOpenAdd" type="button">
+          <span>＋</span> Thêm từ nhanh
+        </button>
+        <label class="toggle-auto-speak" title="Tự động phát âm khi hiện thẻ mới">
+          <input type="checkbox" id="chkAutoSpeak" checked />
+          <span>🔊 Tự phát âm</span>
+        </label>
+      </aside>
+
+      <!-- Cột phải: Thẻ ôn tập SRS -->
+      <main class="dock-review" id="reviewArea">
+        <!-- Nội dung thẻ SRS sẽ được render bởi srs.js -->
+      </main>
+    </section>
+  </div>
+
+  <!-- MODAL 1: KHO TỪ VỰNG -->
+  <div class="modal-backdrop hidden" id="modalBank" role="dialog" aria-modal="true" aria-labelledby="modalBankTitle">
+    <div class="modal-card modal-lg">
+      <header class="modal-header">
+        <h2 id="modalBankTitle">📚 Kho từ vựng</h2>
+        <button class="btn-icon" data-close-modal="modalBank" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="bank-toolbar">
+        <input type="text" id="bankSearch" class="input-field" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." />
+        <div class="filter-group" id="bankFilterGroup">
+          <button class="chip active" data-filter="all" type="button">Tất cả</button>
+          <button class="chip" data-filter="due" type="button">Cần ôn</button>
+          <button class="chip" data-filter="mastered" type="button">Đã thuộc</button>
+        </div>
+      </div>
+
+      <div class="bank-list" id="bankList">
+        <!-- Danh sách từ vựng render bởi srs.js -->
+      </div>
+
+      <footer class="modal-footer bank-footer">
+        <span class="muted-text" id="bankSummary">0 từ</span>
+        <button class="btn btn-ghost btn-sm" id="btnResetSample" type="button">Khôi phục 10 từ mẫu</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL 2: THÊM TỪ NHANH (QUIZLET & THÊM LẺ) -->
+  <div class="modal-backdrop hidden" id="modalAdd" role="dialog" aria-modal="true" aria-labelledby="modalAddTitle">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="modalAddTitle">✨ Thêm từ nhanh</h2>
+        <button class="btn-icon" data-close-modal="modalAdd" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="quizlet" type="button">Nhập nhanh (Quizlet)</button>
+        <button class="tab-btn" data-tab="single" type="button">Thêm từng từ</button>
+      </div>
+
+      <!-- Tab 1: Nhập từ Quizlet -->
+      <div class="tab-panel active" id="tabQuizlet">
+        <p class="helper-text">
+          Dán danh sách từ Quizlet, mỗi dòng định dạng: <code>từ vựng [Tab] nghĩa</code>
+          <br />
+          (Tùy chọn thêm: <code>từ [Tab] nghĩa [Tab] phiên âm [Tab] ví dụ</code>)
+        </p>
+        <textarea
+          id="quizletInput"
+          class="textarea-field"
+          rows="7"
+          placeholder="landlord	chủ nhà cho thuê&#10;balcony	ban công&#10;cozy	ấm cúng, dễ chịu"
+        ></textarea>
+        <div class="modal-footer">
+          <span class="muted-text" id="quizletPreviewCount">0 dòng hợp lệ</span>
+          <button class="btn btn-sage" id="btnImportQuizlet" type="button">Nhập danh sách</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Thêm lẻ -->
+      <form class="tab-panel" id="tabSingle">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputWord">Từ tiếng Anh *</label>
+            <input type="text" id="inputWord" class="input-field" required placeholder="VD: apartment" />
+          </div>
+          <div class="form-group">
+            <label for="inputPhonetic">Phiên âm</label>
+            <input type="text" id="inputPhonetic" class="input-field" placeholder="VD: /əˈpɑːrt.mənt/" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputMeaning">Nghĩa tiếng Việt *</label>
+          <input type="text" id="inputMeaning" class="input-field" required placeholder="VD: căn hộ chung cư" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputExample">Câu ví dụ</label>
+          <input type="text" id="inputExample" class="input-field" placeholder="VD: This apartment has a lovely view." />
+        </div>
+
+        <div class="modal-footer">
+          <span class="muted-text">Tự động lưu vào trình duyệt</span>
+          <button class="btn btn-sage" type="submit">Lưu từ vựng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: THỬ THÁCH TỪ VỰNG MUA / NÂNG CẤP NỘI THẤT -->
+  <div class="modal-backdrop hidden" id="modalGameQuiz" role="dialog" aria-modal="true" aria-labelledby="quizTargetTitle">
+    <div class="modal-card quiz-modal">
+      <header class="modal-header">
+        <div>
+          <span class="quiz-badge" id="quizTargetBadge">Phòng 201</span>
+          <h2 id="quizTargetTitle">Lắp đặt nội thất</h2>
+        </div>
+        <button class="btn-icon" id="btnCloseGameQuiz" type="button" aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="quiz-mode-bar">
+        <div class="tab-bar quiz-tabs">
+          <button class="tab-btn active" data-quiz-mode="mc" type="button">Trắc nghiệm (1–4)</button>
+          <button class="tab-btn" data-quiz-mode="type" type="button">Tự gõ từ</button>
+        </div>
+        <button class="btn-icon btn-speak" id="btnQuizSpeak" type="button" title="Nghe lại phát âm (Space)">🔊</button>
+      </div>
+
+      <div class="quiz-prompt-box" id="quizPromptBox">
+        <!-- Nội dung câu hỏi render bởi game.js -->
+      </div>
+
+      <div id="quizInteractionArea">
+        <!-- 4 đáp án / Ô gõ từ / 4 nút đánh giá SRS render bởi game.js -->
+      </div>
+
+      <footer class="quiz-footer-hints">
+        <span><kbd>Space</kbd> nghe lại</span>
+        <span><kbd>1</kbd>–<kbd>4</kbd> chọn / đánh giá</span>
+        <span><kbd>Esc</kbd> đóng</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL 4: MỞ KHÓA CĂN HỘ / MỜI CƯ DÂN -->
+  <div class="modal-backdrop hidden" id="modalRoomAction" role="dialog" aria-modal="true" aria-labelledby="roomActionTitle">
+    <div class="modal-card room-action-card">
+      <header class="modal-header">
+        <h2 id="roomActionTitle">Mở khóa căn hộ</h2>
+        <button class="btn-icon" id="btnCloseRoomAction" type="button" aria-label="Đóng">✕</button>
+      </header>
+      <div class="room-action-body" id="roomActionBody"></div>
+      <footer class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancelRoomAction" type="button">Để sau</button>
+        <button class="btn btn-sage" id="btnConfirmRoomAction" type="button">Xác nhận</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhỏ -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="srs.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
